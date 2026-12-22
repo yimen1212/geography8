@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geography of Ethiopia and the Horn: Questions</title>
+<style>
+body{margin:0;padding:16px;background:#050a1a linear-gradient(#0a1a3f,#02040c) fixed;color:#e8eeff;font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:auto}h1{font-size:1.5rem}h2{color:#7fb0ff;margin-top:2rem;font-size:1.15rem}
+.q{background:#0d1733;border:1px solid #24396e;border-radius:10px;padding:14px;margin:12px 0}
+button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;background:#111f45;color:inherit;border:1px solid #2f4a8a;border-radius:8px;font:inherit;cursor:pointer}
+button.ok{background:#0f5132;border-color:#3ddc84}button.no{background:#5c1a24;border-color:#ff6b7a}
+.e{display:none;margin:8px 0 0;color:#b9cdfb}#s{position:sticky;top:0;background:#02040c;padding:8px;border-radius:8px}
+</style></head><body><main>
+<h1>Geography of Ethiopia and the Horn</h1>
+<p>Tap the best answer to see the explanation.</p><div id="s">Score: 0 / 0</div><div id="quiz"></div></main>
+<script>
+// Each row: question, correct answer, three other options, explanation
+const data=[
+["Chapter 1: Introduction",
+["Which list gives the five themes of geography?","Location, place, human-environment interaction, movement, region","Climate, soil, relief, drainage, population","Scale, map, direction, legend, title","Physical, human, regional, historical, economic","These five themes organize how geographers study the Earth."],
+["The absolute location of Ethiopia is about:","3°N–15°N and 33°E–48°E","3°S–15°S and 33°E–48°E","3°N–15°N and 33°W–48°W","23°N–35°N and 33°E–48°E","Ethiopia lies north of the Equator and east of the Prime Meridian."],
+["A country whose shape is closest to a circle is called:","Compact","Elongated","Fragmented","Perforated","In a compact state, distances from the centre to the borders are similar."],
+["Which is a way of expressing map scale?","Representative fraction","Contour interval","Map legend","Grid reference","Scale can be a representative fraction, a verbal statement or a graphic bar."]],
+["Chapter 2: Geology",
+["The major geologic event of the Precambrian was:","Orogenesis (mountain building)","Formation of the Rift Valley","Trap series lava eruption","Marine transgression","Precambrian mountains were later worn down by denudation."],
+["Metallic minerals in Ethiopia are mainly associated with:","Precambrian rocks","Mesozoic sandstone","Quaternary sediments","Mesozoic limestone","The old crystalline basement hosts most metallic minerals, such as gold."],
+["The Adigrat sandstone and Hintalo limestone formed in the:","Mesozoic Era","Precambrian Era","Paleozoic Era","Quaternary Period","The sea advanced over the land, depositing sand and then lime."],
+["Formation of the Rift Valley is explained by:","Plate tectonics","River erosion","Glaciation","Wind deposition","Plates pulling apart caused faulting and subsidence."]],
+["Chapter 3: Topography",
+["The highest mountain in Ethiopia is:","Ras Dashen","Guge","Batu","Choke","The module gives its height as 4,620 m above sea level."],
+["The three major physiographic divisions of Ethiopia are:","Western highlands and lowlands, southeastern highlands and lowlands, Rift Valley","Highlands, plateaus, deserts","Northern, central and southern plains","Abay, Awash and Omo basins","The Rift Valley separates the western and southeastern blocks."],
+["The lowest area, the Kobar Sink, is found in the:","Afar region of the Rift Valley","Southern Rift lake region","Southeastern lowlands","Western lowlands","It lies about 125 m below sea level."],
+["The largest share of Ethiopia’s area among these divisions belongs to:","Western highlands and lowlands","Southeastern highlands and lowlands","The Rift Valley","The Afar Triangle alone","The southeastern division is second (37%) and the Rift Valley has 18%."]],
+["Chapter 4: Drainage and water",
+["Ethiopia’s largest river basin by area in the western system is:","Abay","Awash","Tekeze","Baro-Akobo","The Abay basin covers about 199,812 km²."],
+["The most utilized river in Ethiopia is the:","Awash","Abay","Wabishebele","Omo","It is widely used for irrigation and hydropower."],
+["The largest lake in Ethiopia is:","Lake Tana","Lake Abaya","Lake Ziway","Lake Shala","Tana occupies a shallow depression in the northwestern highlands."],
+["The Awash River ends:","Inland, within Ethiopia","In the Red Sea","In the Indian Ocean","In the Mediterranean Sea","It belongs to the Rift Valley inland drainage system."]],
+["Chapter 5: Climate",
+["The normal lapse rate is about:","6.5°C per 1,000 m","10°C per 1,000 m","1°C per 1,000 m","6.5°C per 100 m","Temperature falls with height in the troposphere."],
+["The ITCZ is formed where these winds converge:","Northeast Trades and Equatorial Westerlies","Polar Easterlies and Westerlies","Land and sea breezes","Mountain and valley winds","It is a low-pressure zone whose movement controls rainfall seasons."],
+["Which is the coldest traditional agro-climatic zone?","Wurch","Dega","Woina Dega","Kolla","Wurch covers the highest altitudes."],
+["Kolla refers to:","Hot lowlands, about 500–1,500 m","Cool highlands above 3,200 m","Temperate midlands","Cold mountain peaks","Kolla is warmer because it is low in altitude."]],
+["Chapter 6: Soils, vegetation and wildlife",
+["Which soils are heavy clays that swell when wet and crack when dry?","Vertisols","Nitosols","Fluvisols","Luvisols","Their swelling clays cause the shrinking and cracking."],
+["Fluvisols develop mainly on:","River and lake deposits","Steep mountain peaks","Fresh lava only","Glacial ice","They are common in plains such as the Awash and Baro."],
+["Nitosols are found dominantly in the:","Western highlands, such as Wellega","Afar lowlands","Ogaden desert","Denakil Depression","High rainfall there leads to considerable leaching."],
+["An endemic species is one that:","Is found naturally only in a particular area","Has been imported","Is already extinct","Lives in every continent","Ethiopia’s varied ecosystems support many endemic species."]],
+["Chapter 7: Population",
+["Crude birth rate is the number of live births per:","1,000 population","100 women","1,000 women aged 15–49","10,000 households","It is “crude” because it uses the total population."],
+["Natural rate of increase equals:","Crude birth rate minus crude death rate","Births plus immigrants","Immigration minus emigration","Fertility rate minus infant mortality","It excludes migration."],
+["Crude population density is:","Total population divided by total area","Farmers divided by farmland","Population divided by arable land","Urban population divided by rural","It hides differences in distribution within the area."],
+["Most Ethiopian languages belong to which super family?","Afro-Asiatic","Nilo-Saharan","Niger-Congo","Indo-European","It includes Semitic, Cushitic and Omotic languages."]],
+["Chapter 8: Economic activities",
+["Cultivating a plot, then abandoning it to clear another, is:","Shifting cultivation","Mixed farming","Commercial farming","Irrigation farming","Abandoned land is left to recover its fertility."],
+["‘Enset’ is also known as:","False banana","Teff","Sorghum","Finger millet","It is a major food crop in parts of the south and southwest."],
+["Mixed farming combines:","Crop growing and livestock rearing","Mining and forestry","Fishing and trade","Industry and tourism","The two support each other: oxen plough and crop residues feed animals."],
+["Which belongs to the service sector?","Tourism","Mining","Crop farming","Food processing","Services include transport, communication, trade and tourism."]]];
+let right=0,done=0,n=0;
+const el=(t,x,p,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;p.appendChild(e);return e};
+for(const [title,...qs] of data){
+ el('h2',title,quiz);
+ for(const [q,a,b,c,d,why] of qs){
+  const box=el('div','',quiz,'q');el('strong',++n+'. '+q,box);
+  const opts=[a,b,c,d].sort(()=>Math.random()-.5),btns=[];let ex;
+  for(const o of opts){const k=el('button',o,box);btns.push(k);k.onclick=()=>{
+   btns.forEach(x=>{x.disabled=true;if(x.textContent===a)x.className='ok'});
+   if(o===a)right++;else k.className='no';done++;ex.style.display='block';
+   s.textContent=`Score: ${right} / ${done}`}}
+  ex=el('p','Best answer: '+a+'. '+why,box,'e');
+ }
+}
+</script></body></html>
